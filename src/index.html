@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sassendes Vision</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="titlebar">
+  <div class="brand">
+    <div class="brand-mark">S</div>
+    <span class="brand-name">SASSENDES VISION</span>
+  </div>
+  <div class="tb-controls">
+    <button class="tb-btn" id="tbMin">&#8211;</button>
+    <button class="tb-btn" id="tbMax">&#9633;</button>
+    <button class="tb-btn tb-close" id="tbClose">&#10005;</button>
+  </div>
+</div>
+
+<div class="stage">
+  <video id="cam" autoplay playsinline muted></video>
+  <canvas id="overlay"></canvas>
+  <canvas id="scene"></canvas>
+
+  <div class="hud">
+    <div class="hud-left">
+      <div class="fps-pill"><span id="fps">0</span> FPS</div>
+      <div class="hands-pill"><span id="handCount">0</span> hands</div>
+    </div>
+    <div class="mode-switch">
+      <button class="mode active" data-mode="skeleton">Skeleton</button>
+      <button class="mode" data-mode="cube">Cube</button>
+      <button class="mode" data-mode="volume">Volume</button>
+    </div>
+  </div>
+
+  <div class="gate" id="gate">
+    <div class="gate-inner">
+      <div class="gate-orb"></div>
+      <h1>Control with your hands.</h1>
+      <p>Live webcam hand tracking. Move a 3D cube with your fingers, draw glowing skeletons, pinch to grab. Nothing leaves your machine.</p>
+      <button class="gate-btn" id="startBtn"><span class="gate-spark"></span>Enable Camera</button>
+      <a class="gate-oss" id="ossLink" href="#">Open source &middot; github.com/sassendes</a>
+    </div>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="loading-ring"></div>
+    <span>Loading vision model...</span>
+  </div>
+</div>
+
+<script type="module" src="renderer.js"></script>
+</body>
+</html>
